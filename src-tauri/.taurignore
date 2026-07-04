@@ -1,0 +1,4 @@
+warehouse.db
+warehouse.db-journal
+warehouse.db-wal
+warehouse.db-shm
