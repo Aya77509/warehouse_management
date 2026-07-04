@@ -71,6 +71,18 @@ pub fn init_db() -> Result<Connection> {
             received_at TEXT,
             FOREIGN KEY (supplier_id) REFERENCES supplier(id),
             FOREIGN KEY (product_id) REFERENCES product(id)
+        );
+
+        CREATE TABLE IF NOT EXISTS sales_order (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            customer_name TEXT NOT NULL,
+            product_id INTEGER NOT NULL,
+            quantity INTEGER NOT NULL,
+            unit_price REAL NOT NULL,
+            status TEXT NOT NULL DEFAULT 'PENDING',
+            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            shipped_at TEXT,
+            FOREIGN KEY (product_id) REFERENCES product(id)
 );
         "
     )?;

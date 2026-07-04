@@ -106,3 +106,25 @@ pub struct NewPurchaseOrder {
     pub quantity: i32,
     pub unit_price: f64,
 }
+
+#[derive(Serialize, Deserialize, Debug)]
+pub struct SalesOrder {
+    pub id: i64,
+    pub customer_name: String,
+    pub product_id: i64,
+    pub product_name: String,
+    pub quantity: i32,
+    pub unit_price: f64,
+    pub total_amount: f64,
+    pub status: String,
+    pub created_at: String,
+    pub shipped_at: Option<String>,
+}
+
+#[derive(Deserialize, Debug)]
+pub struct NewSalesOrder {
+    pub customer_name: String,
+    pub product_id: i64,
+    pub quantity: i32,
+    pub unit_price: f64,
+}

@@ -84,3 +84,23 @@ export interface NewPurchaseOrder {
   quantity: number;
   unit_price: number;
 }
+
+export interface SalesOrder {
+  id: number;
+  customer_name: string;
+  product_id: number;
+  product_name: string;
+  quantity: number;
+  unit_price: number;
+  total_amount: number;
+  status: string;
+  created_at: string;
+  shipped_at: string | null;
+}
+
+export interface NewSalesOrder {
+  customer_name: string;
+  product_id: number;
+  quantity: number;
+  unit_price: number;
+}

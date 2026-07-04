@@ -30,7 +30,10 @@ pub fn run() {
     commands::get_stock_movements,
     commands::create_purchase_order,
     commands::get_purchase_orders,
-    commands::receive_purchase_order
+    commands::receive_purchase_order,
+    commands::create_sales_order,
+    commands::get_sales_orders,
+    commands::ship_sales_order
 
 
 

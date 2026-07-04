@@ -10,6 +10,8 @@ import {
   StockMovement,
   PurchaseOrder,
   NewPurchaseOrder,
+  SalesOrder,
+  NewSalesOrder,
 } from "./types";
 
 interface InventoryView {
@@ -28,6 +30,7 @@ function App() {
   const [inventory, setInventory] = useState<InventoryView[]>([]);
   const [movements, setMovements] = useState<StockMovement[]>([]);
   const [purchaseOrders, setPurchaseOrders] = useState<PurchaseOrder[]>([]);
+  const [salesOrders, setSalesOrders] = useState<SalesOrder[]>([]);
 
   // Product form state
   const [name, setName] = useState("");
@@ -61,6 +64,12 @@ function App() {
   const [poProductId, setPoProductId] = useState("");
   const [poQuantity, setPoQuantity] = useState("");
   const [poUnitPrice, setPoUnitPrice] = useState("");
+
+  // Sales order form state
+  const [soCustomerName, setSoCustomerName] = useState("");
+  const [soProductId, setSoProductId] = useState("");
+  const [soQuantity, setSoQuantity] = useState("");
+  const [soUnitPrice, setSoUnitPrice] = useState("");
 
   const [error, setError] = useState<string | null>(null);
 
@@ -112,6 +121,14 @@ function App() {
     }
   }
 
+  async function loadSalesOrders() {
+    try {
+      setSalesOrders(await invoke<SalesOrder[]>("get_sales_orders"));
+    } catch (err) {
+      setError(String(err));
+    }
+  }
+
   useEffect(() => {
     loadProducts();
     loadCategories();
@@ -119,6 +136,7 @@ function App() {
     loadInventory();
     loadMovements();
     loadPurchaseOrders();
+    loadSalesOrders();
   }, []);
 
   async function handleAddProduct(e: React.FormEvent) {
@@ -244,6 +262,41 @@ function App() {
     try {
       await invoke("receive_purchase_order", { poId });
       await loadPurchaseOrders();
+      await loadInventory();
+      await loadMovements();
+    } catch (err) {
+      setError(String(err));
+    }
+  }
+
+  async function handleCreateSalesOrder(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+
+    const newSo: NewSalesOrder = {
+      customer_name: soCustomerName,
+      product_id: parseInt(soProductId),
+      quantity: parseInt(soQuantity),
+      unit_price: parseFloat(soUnitPrice),
+    };
+
+    try {
+      await invoke("create_sales_order", { so: newSo });
+      setSoCustomerName("");
+      setSoProductId("");
+      setSoQuantity("");
+      setSoUnitPrice("");
+      await loadSalesOrders();
+    } catch (err) {
+      setError(String(err));
+    }
+  }
+
+  async function handleShipSalesOrder(soId: number) {
+    setError(null);
+    try {
+      await invoke("ship_sales_order", { soId });
+      await loadSalesOrders();
       await loadInventory();
       await loadMovements();
     } catch (err) {
@@ -599,6 +652,82 @@ function App() {
                 {po.status === "PENDING" && (
                   <button onClick={() => handleReceivePurchaseOrder(po.id)}>
                     Mark as Received
+                  </button>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      {/* SALES ORDERS */}
+      <h2>Sales Orders</h2>
+      <form onSubmit={handleCreateSalesOrder} style={{ marginBottom: "1rem" }}>
+        <input
+          placeholder="Customer Name"
+          value={soCustomerName}
+          onChange={(e) => setSoCustomerName(e.target.value)}
+          required
+        />
+        <select
+          value={soProductId}
+          onChange={(e) => setSoProductId(e.target.value)}
+          required
+        >
+          <option value="">Select product</option>
+          {products.map((p) => (
+            <option key={p.id} value={p.id}>{p.name}</option>
+          ))}
+        </select>
+        <input
+          placeholder="Quantity"
+          type="number"
+          value={soQuantity}
+          onChange={(e) => setSoQuantity(e.target.value)}
+          required
+        />
+        <input
+          placeholder="Unit Price"
+          type="number"
+          step="0.01"
+          value={soUnitPrice}
+          onChange={(e) => setSoUnitPrice(e.target.value)}
+          required
+        />
+        <button type="submit">Create Sales Order</button>
+      </form>
+
+      <table border={1} cellPadding={8}>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Customer</th>
+            <th>Product</th>
+            <th>Qty</th>
+            <th>Unit Price</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Created</th>
+            <th>Shipped</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {salesOrders.map((so) => (
+            <tr key={so.id}>
+              <td>{so.id}</td>
+              <td>{so.customer_name}</td>
+              <td>{so.product_name}</td>
+              <td>{so.quantity}</td>
+              <td>{so.unit_price}</td>
+              <td>{so.total_amount.toFixed(2)}</td>
+              <td>{so.status}</td>
+              <td>{so.created_at}</td>
+              <td>{so.shipped_at ?? "-"}</td>
+              <td>
+                {so.status === "PENDING" && (
+                  <button onClick={() => handleShipSalesOrder(so.id)}>
+                    Mark as Shipped
                   </button>
                 )}
               </td>
