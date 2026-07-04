@@ -36,6 +36,7 @@ pub fn init_db() -> Result<Connection> {
             unit TEXT NOT NULL,
             minimum_stock INTEGER NOT NULL DEFAULT 0,
             has_expiration BOOLEAN NOT NULL DEFAULT 0,
+            expiration_date TEXT,
             supplier_id INTEGER,
             FOREIGN KEY (category_id) REFERENCES category(id),
             FOREIGN KEY (supplier_id) REFERENCES supplier(id)
@@ -58,6 +59,19 @@ pub fn init_db() -> Result<Connection> {
             created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
             FOREIGN KEY (product_id) REFERENCES product(id)
         );
+
+        CREATE TABLE IF NOT EXISTS purchase_order (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            supplier_id INTEGER NOT NULL,
+            product_id INTEGER NOT NULL,
+            quantity INTEGER NOT NULL,
+            unit_price REAL NOT NULL,
+            status TEXT NOT NULL DEFAULT 'PENDING',
+            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            received_at TEXT,
+            FOREIGN KEY (supplier_id) REFERENCES supplier(id),
+            FOREIGN KEY (product_id) REFERENCES product(id)
+);
         "
     )?;
 

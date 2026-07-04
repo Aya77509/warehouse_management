@@ -13,6 +13,7 @@ pub struct Product {
     pub unit: String,
     pub minimum_stock: i32,
     pub has_expiration: bool,
+    pub expiration_date: Option<String>,
     pub supplier_id: Option<i64>,
 }
 
@@ -28,6 +29,7 @@ pub struct NewProduct {
     pub unit: String,
     pub minimum_stock: i32,
     pub has_expiration: bool,
+    pub expiration_date: Option<String>,
     pub supplier_id: Option<i64>,
 }
 
@@ -59,4 +61,48 @@ pub struct NewSupplier {
     pub phone: Option<String>,
     pub email: Option<String>,
     pub address: Option<String>,
+}
+
+#[derive(Serialize, Deserialize, Debug)]
+pub struct InventoryView {
+    pub product_id: i64,
+    pub product_name: String,
+    pub sku: String,
+    pub current_quantity: i32,
+    pub reserved_quantity: i32,
+    pub available_quantity: i32,
+}
+
+#[derive(Serialize, Deserialize, Debug)]
+pub struct StockMovement {
+    pub id: i64,
+    pub product_id: i64,
+    pub product_name: String,
+    pub change_amount: i32,
+    pub movement_type: String,
+    pub reason: Option<String>,
+    pub created_at: String,
+}
+
+#[derive(Serialize, Deserialize, Debug)]
+pub struct PurchaseOrder {
+    pub id: i64,
+    pub supplier_id: i64,
+    pub supplier_name: String,
+    pub product_id: i64,
+    pub product_name: String,
+    pub quantity: i32,
+    pub unit_price: f64,
+    pub total_amount: f64,
+    pub status: String,
+    pub created_at: String,
+    pub received_at: Option<String>,
+}
+
+#[derive(Deserialize, Debug)]
+pub struct NewPurchaseOrder {
+    pub supplier_id: i64,
+    pub product_id: i64,
+    pub quantity: i32,
+    pub unit_price: f64,
 }

@@ -10,6 +10,7 @@ export interface Product {
   unit: string;
   minimum_stock: number;
   has_expiration: boolean;
+  expiration_date: string | null;
   supplier_id: number | null;
 }
 
@@ -24,6 +25,7 @@ export interface NewProduct {
   unit: string;
   minimum_stock: number;
   has_expiration: boolean;
+  expiration_date: string | null;
   supplier_id: number | null;
 }
 export interface Category {
@@ -50,4 +52,35 @@ export interface NewSupplier {
   phone: string | null;
   email: string | null;
   address: string | null;
+}
+
+export interface StockMovement {
+  id: number;
+  product_id: number;
+  product_name: string;
+  change_amount: number;
+  movement_type: string;
+  reason: string | null;
+  created_at: string;
+}
+
+export interface PurchaseOrder {
+  id: number;
+  supplier_id: number;
+  supplier_name: string;
+  product_id: number;
+  product_name: string;
+  quantity: number;
+  unit_price: number;
+  total_amount: number;
+  status: string;
+  created_at: string;
+  received_at: string | null;
+}
+
+export interface NewPurchaseOrder {
+  supplier_id: number;
+  product_id: number;
+  quantity: number;
+  unit_price: number;
 }

@@ -24,7 +24,16 @@ pub fn run() {
     commands::add_category,
     commands::get_categories,
     commands::add_supplier,
-    commands::get_suppliers
+    commands::get_suppliers,
+    commands::get_inventory,
+    commands::adjust_stock,
+    commands::get_stock_movements,
+    commands::create_purchase_order,
+    commands::get_purchase_orders,
+    commands::receive_purchase_order
+
+
+
 ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
