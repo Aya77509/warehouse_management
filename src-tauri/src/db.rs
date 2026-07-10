@@ -74,15 +74,24 @@ pub fn init_db() -> Result<Connection> {
         );
 
         CREATE TABLE IF NOT EXISTS sales_order (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    customer_id INTEGER NOT NULL,
+    product_id INTEGER NOT NULL,
+    quantity INTEGER NOT NULL,
+    unit_price REAL NOT NULL,
+    status TEXT NOT NULL DEFAULT 'PENDING',
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    shipped_at TEXT,
+    FOREIGN KEY (customer_id) REFERENCES customer(id),
+    FOREIGN KEY (product_id) REFERENCES product(id)
+);
+
+        CREATE TABLE IF NOT EXISTS customer (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            customer_name TEXT NOT NULL,
-            product_id INTEGER NOT NULL,
-            quantity INTEGER NOT NULL,
-            unit_price REAL NOT NULL,
-            status TEXT NOT NULL DEFAULT 'PENDING',
-            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-            shipped_at TEXT,
-            FOREIGN KEY (product_id) REFERENCES product(id)
+            name TEXT NOT NULL,
+            email TEXT,
+            phone TEXT,
+            address TEXT
 );
         "
     )?;

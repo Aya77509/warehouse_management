@@ -33,7 +33,22 @@ pub fn run() {
     commands::receive_purchase_order,
     commands::create_sales_order,
     commands::get_sales_orders,
-    commands::ship_sales_order
+    commands::ship_sales_order,
+    commands::ask_assistant,
+    commands::add_customer,
+    commands::get_customers,
+    commands::update_category,
+    commands::delete_category,
+    commands::update_supplier,
+    commands::delete_supplier,
+    commands::update_customer,
+    commands::delete_customer,
+    commands::update_product,
+    commands::delete_product
+
+
+
+
 
 
 

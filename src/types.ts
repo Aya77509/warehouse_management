@@ -85,8 +85,24 @@ export interface NewPurchaseOrder {
   unit_price: number;
 }
 
+export interface Customer {
+  id: number;
+  name: string;
+  email: string | null;
+  phone: string | null;
+  address: string | null;
+}
+
+export interface NewCustomer {
+  name: string;
+  email: string | null;
+  phone: string | null;
+  address: string | null;
+}
+
 export interface SalesOrder {
   id: number;
+  customer_id: number;
   customer_name: string;
   product_id: number;
   product_name: string;
@@ -99,8 +115,24 @@ export interface SalesOrder {
 }
 
 export interface NewSalesOrder {
-  customer_name: string;
+  customer_id: number;
   product_id: number;
   quantity: number;
   unit_price: number;
+}
+
+export interface UpdateProduct {
+  id: number;
+  name: string;
+  sku: string;
+  barcode: string | null;
+  category_id: number | null;
+  description: string | null;
+  purchase_price: number;
+  selling_price: number;
+  unit: string;
+  minimum_stock: number;
+  has_expiration: boolean;
+  expiration_date: string | null;
+  supplier_id: number | null;
 }
