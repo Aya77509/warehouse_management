@@ -136,3 +136,26 @@ export interface UpdateProduct {
   expiration_date: string | null;
   supplier_id: number | null;
 }
+
+
+export interface UpdateCategory {
+  id: number;
+  name: string;
+}
+
+export interface UpdateSupplier {
+  id: number;
+  company_name: string;
+  contact_person: string | null;
+  phone: string | null;
+  email: string | null;
+  address: string | null;
+}
+
+export interface UpdateCustomer {
+  id: number;
+  name: string;
+  email: string | null;
+  phone: string | null;
+  address: string | null;
+}
